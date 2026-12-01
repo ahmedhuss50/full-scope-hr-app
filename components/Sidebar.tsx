@@ -155,9 +155,10 @@ const DSB_GROUPS: DsbNavGroup[] = [
   },
   {
     title: 'التقارير',
-    ownerOnly: true,
+    // Group itself is visible to all DSB roles so staff can reach الأرشيف.
+    // Only «تقرير المدير» is owner-locked — handled per-item below.
     items: [
-      { href: '/app/disbursements/reports', label: 'تقرير المدير', icon: BarChart3 },
+      { href: '/app/disbursements/reports', label: 'تقرير المدير', icon: BarChart3, ownerOnly: true },
       { href: '/app/disbursements/archive', label: 'الأرشيف',      icon: Archive },
     ],
   },
